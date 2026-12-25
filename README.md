@@ -1,4 +1,4 @@
-# Repo Chatter 🚀
+# Repo Chatter
 
 > **Chat with any GitHub repository's README using AI-powered RAG — wrapped in a
 > cinematic, monochrome interface.**
@@ -12,21 +12,21 @@ interface with a cursor-reactive glow and an illustrated scroll-triggered landin
 Built as a submission for **OverEngineered** — the Web Development Wing selection process.
 
 ---
-## 🎯 Features
+## Features
 
-- **📚 Add Any Public Repo** — paste a GitHub URL, README is fetched and indexed automatically
-- **💬 Grounded Q&A** — ask questions in plain English, get answers based strictly on the README (no hallucination — the model explicitly refuses to answer outside the provided context)
-- **📍 Source Citations** — every answer shows exactly which README chunks were used
-- **📊 Commit Activity Tracking** — hourly cron job fetches and paginates through recent commits per tracked repo
-- **🎨 Signature Cursor Glow** — a soft white light follows the cursor across the black interface, with a stronger localized glow on interactive cards/buttons
-- **🎬 Illustrated Scroll Hero** — page loads with a giant wordmark; scrolling smoothly reveals a hand-drawn-style hand holding a phone mockup with the real "add repo" form inside, via GSAP ScrollTrigger
-- **🔤 Editorial Typography** — serif display font (Fraunces) for identity/headline moments, clean sans-serif (Inter) for UI, monospace (JetBrains Mono) for technical data
-- **🐳 Fully Dockerized** — one-command local startup for backend, frontend, and database
-- **☁️ Deployed** — frontend on Netlify, backend + database on Render
+- **Add Any Public Repo** — paste a GitHub URL, README is fetched and indexed automatically
+- **Grounded Q&A** — ask questions in plain English, get answers based strictly on the README (no hallucination — the model explicitly refuses to answer outside the provided context)
+- **Source Citations** — every answer shows exactly which README chunks were used
+- **Commit Activity Tracking** — hourly cron job fetches and paginates through recent commits per tracked repo
+- **Signature Cursor Glow** — a soft white light follows the cursor across the black interface, with a stronger localized glow on interactive cards/buttons
+- **Illustrated Scroll Hero** — page loads with a giant wordmark; scrolling smoothly reveals a hand-drawn-style hand holding a phone mockup with the real "add repo" form inside, via GSAP ScrollTrigger
+- **Editorial Typography** — serif display font (Fraunces) for identity/headline moments, clean sans-serif (Inter) for UI, monospace (JetBrains Mono) for technical data
+- **Fully Dockerized** — one-command local startup for backend, frontend, and database
+- **Deployed** — frontend on Netlify, backend + database on Render
 
 ---
 
-## 🏗️ Architecture
+## Architecture
 
 ```
 ┌──────────────┐         ┌──────────────┐         ┌─────────────┐
@@ -64,7 +64,7 @@ Built as a submission for **OverEngineered** — the Web Development Wing select
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 ### Frontend
 - **React** (Vite) — UI framework
@@ -81,7 +81,7 @@ Built as a submission for **OverEngineered** — the Web Development Wing select
 
 ### Database
 - **PostgreSQL 16** with **pgvector** extension
-- Exact k-NN similarity search (approximate `ivfflat` indexing was tried and removed — see [Known Issues](#-known-issues--design-decisions))
+- Exact k-NN similarity search (approximate `ivfflat` indexing was tried and removed — see [Known Issues](#known-issues--design-decisions))
 
 ### External APIs
 - **GitHub REST API** — README + paginated commit history
@@ -95,7 +95,7 @@ Built as a submission for **OverEngineered** — the Web Development Wing select
 
 ---
 
-## 📋 Prerequisites
+## Prerequisites
 
 ### For local (non-Docker) development
 - Node.js 18+
@@ -111,7 +111,7 @@ Built as a submission for **OverEngineered** — the Web Development Wing select
 
 ---
 
-## 🚀 Quick Start (Docker — Recommended)
+## Quick Start (Docker — Recommended)
 
 ```bash
 git clone <this-repo-url>
@@ -129,7 +129,7 @@ docker compose up --build
 
 ---x
 
-## 🚀 Quick Start (Manual, No Docker)
+## Quick Start (Manual, No Docker)
 
 ### 1. Install dependencies
 ```bash
@@ -177,7 +177,7 @@ Open `http://localhost:5173`.
 
 ---
 
-## 📚 API Reference
+## API Reference
 
 | Method | Endpoint | Description |
 |--------|----------|--------------|
@@ -218,7 +218,7 @@ If the question isn't covered by the README, the model correctly refuses:
 
 ---
 
-## 🗄️ Database Schema
+## Database Schema
 
 | Table | Purpose |
 |-------|---------|
@@ -229,7 +229,7 @@ If the question isn't covered by the README, the model correctly refuses:
 
 ---
 
-## 🔄 RAG Pipeline in Detail
+## RAG Pipeline in Detail
 
 ```
 README text (fetched from GitHub)
@@ -262,7 +262,7 @@ User question
 
 ---
 
-## 🕐 Scheduled Jobs
+## Scheduled Jobs
 
 **Hourly cron job** (`backend/src/jobs/scheduler.js`):
 - For each tracked repo, fetches commits newer than `last_fetched` from GitHub
@@ -274,34 +274,7 @@ User question
 
 ---
 
-## 🎨 Design System
-
-Full design specification lives in `artifact/STYLE.md` and
-`artifact/STYLE-LANDING-HERO.md`. Summary:
-
-### Color
-- Background: pure black (`#000000`)
-- Text: white (primary), gray (secondary/muted)
-- The ONLY accent colors: red (errors), green (success) — everything else is grayscale
-- Landing hero adds one exception: warm cream tone for the illustrated hand and phone screen
-
-### Typography
-- **Fraunces** (serif) — headline/identity moments only: hero title, repo card names
-- **Inter** (sans-serif) — everything functional: buttons, inputs, body text
-- **JetBrains Mono** — technical/numeric data: commit counts, source citations
-
-### Signature Interactions
-1. **Cursor glow** — a soft ambient white radial glow follows the mouse across the
-   entire app (disabled on touch devices, respects `prefers-reduced-motion`); a
-   stronger, localized glow appears on primary cards/buttons on hover
-2. **Scroll-triggered hero reveal** — on page load, a giant "CHATTER" wordmark fills the
-   screen; scrolling pins the hero section and smoothly transitions the wordmark to a
-   small background element while a simple illustrated hand+phone mockup scales in from
-   behind it, revealing the real, functional repo-add form inside the phone screen
-
----
-
-## 🎬 Landing Page Hero
+## Landing Page Hero
 
 The landing page opens with a full-viewport illustrated composition:
 - A giant wordmark ("CHATTER") rendered in Fraunces
@@ -319,7 +292,7 @@ not a decorative duplicate.
 
 ---
 
-## 🐳 Docker
+## Docker
 
 ```bash
 docker compose up --build
@@ -341,7 +314,7 @@ See `docker-compose.yml` and each service's `Dockerfile` for full configuration.
 
 ---
 
-## ☁️ Deployment
+## Deployment
 
 - **Frontend:** Netlify (static build from `frontend/`, with a `_redirects` file for SPA routing)
 - **Backend:** Render Web Service (`backend/`, `node server.js`, reads `process.env.PORT`)
@@ -359,7 +332,7 @@ separately for the deployment pass of this project.
 
 ---
 
-## ⚠️ Known Issues / Design Decisions
+## Known Issues / Design Decisions
 
 Real bugs encountered and resolved during development — documented here because
 they're genuinely instructive (see `artifact/project.md` for full writeups):
@@ -390,7 +363,7 @@ ingestion, then fetching only new commits incrementally on each cron run.
 
 ---
 
-## 🔒 Security Considerations
+## Security Considerations
 
 - API keys loaded via `.env`, never committed (`.gitignore` excludes `.env`)
 - GitHub requests authenticated to avoid the 60 req/hour unauthenticated rate limit
@@ -400,7 +373,7 @@ ingestion, then fetching only new commits incrementally on each cron run.
 
 ---
 
-## 📈 Future Enhancements
+## Future Enhancements
 
 - [ ] User authentication and per-user repo ownership
 - [ ] Multi-repo chat (ask across several repos at once)
@@ -411,7 +384,7 @@ ingestion, then fetching only new commits incrementally on each cron run.
 
 ---
 
-## 📖 Project Context
+## Project Context
 
 Built for **OverEngineered**, the project-based selection process for the Web
 Development Wing. Demonstrates:
@@ -428,7 +401,7 @@ Development Wing. Demonstrates:
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 web/
@@ -466,7 +439,7 @@ web/
 
 ---
 
-## 📄 License
+## License
 
 MIT
 
